@@ -1,0 +1,7 @@
+backend/data/graph.sqlite3
+backend/data/*.sqlite3-wal
+backend/data/*.sqlite3-shm
+__pycache__/
+.venv/
+.env
+

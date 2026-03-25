@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DodgeAI - Graph Agent</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/cytoscape.min.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <section class="graph-area" id="graphArea">
+        <div class="breadcrumb">
+          <span class="crumb-sep">Mapping</span>
+          <span class="crumb-slash">/</span>
+          <span class="crumb-active">Order to Cash</span>
+        </div>
+
+        <div class="graph-controls" id="graphControls">
+          <button id="minimizeControls" class="control-btn" type="button">Minimize</button>
+          <label class="toggle">
+            <input id="toggleGranular" type="checkbox" checked />
+            <span class="toggle-text">Hide Granular Overlay</span>
+          </label>
+        </div>
+
+        <div class="graph-viewport" id="graphViewport">
+          <div id="cy">
+            <canvas id="graphCanvas" width="1000" height="680" style="display:none;"></canvas>
+          </div>
+          <div id="tooltip" class="node-tooltip" style="display:none;"></div>
+          <div class="minimap" id="minimap">
+            <div class="minimap-title">Mapping</div>
+            <canvas id="minimapCanvas" width="220" height="140"></canvas>
+          </div>
+        </div>
+
+        <div class="graph-bottom-note" id="graphNote">
+          Click nodes to inspect. Visualization uses Cytoscape; if blocked, a canvas fallback renders the subgraph.
+        </div>
+      </section>
+
+      <aside class="chat-area">
+        <div class="chat-header">
+          <div class="chat-header-top">Chat with Graph</div>
+          <div class="chat-header-sub">Order to Cash</div>
+        </div>
+
+        <div class="agent-card">
+          <div class="agent-avatar" aria-hidden="true">D</div>
+          <div class="agent-meta">
+            <div class="agent-name">Dodge AI</div>
+            <div class="agent-role">Graph Agent</div>
+          </div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+        <div class="waiting-card" id="waitingCard">
+          <div class="waiting-pill">Dodge AI is awaiting instructions</div>
+          <div class="waiting-hint">Analyze anything</div>
+        </div>
+
+        <form class="chat-input" id="chatForm">
+          <input id="chatInput" placeholder="Analyze anything" autocomplete="off" />
+          <button id="sendBtn" type="submit">Send</button>
+        </form>
+      </aside>
+    </div>
+
+    <script src="/app2.js"></script>
+  </body>
+</html>
+
