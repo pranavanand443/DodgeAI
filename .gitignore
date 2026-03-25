@@ -3,4 +3,5 @@ backend/data/*.sqlite3-shm
 __pycache__/
 .venv/
 .env
+node_modules/
 
